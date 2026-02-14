@@ -1,11 +1,5 @@
-# CardMaker: Data-Driven Framework & Editor Tool
 
 **Portfolio Page:** https://sites.google.com/view/nicholasgrossportfoliopage/developer-bio/card-maker
-
----
-
-## Demo Overview
-CardMaker is a technical framework built in Unity designed to streamline the creation, management, and interaction of digital trading cards. By separating card data from visual logic, this system empowers designers to iterate on unique card types—such as Monsters or Modifiers—without requiring additional programming.
 
 ## Tools & Technologies
 | Category | Technology |
@@ -15,29 +9,55 @@ CardMaker is a technical framework built in Unity designed to streamline the cre
 | **Data Management** | ScriptableObjects |
 | **Spatial Logic** | Raycasting & Quaternion Math |
 
-## Project Architecture
-The project implements a **Model-View-Controller (MVC)** pattern to ensure the framework is extensible, maintainable, and highly performant.
+Sample\_01\_CardMaker   
+Documentation
 
-### Core Components
-* **CardData.cs (The Model):** A ScriptableObject-driven backend that centralizes stats, VFX, SFX, and textures. It serves as the single source of truth for all card variants.
-* **Card.cs (The View):** Manages the physical 3D representation and renderer updates. It handles localized "Game Feel" interactions, such as smooth card flipping and state-based visual updates.
-* **CardReader.cs (The Controller):** A decoupled interaction zone that uses trigger-based proxy logic to identify cards and update contextual UI displays dynamically.
-* **DragableObject.cs:** Handles world-space math, converting 2D mouse input into 3D movement via Raycasting and Z-depth calculation for intuitive card manipulation.
+**Sample Purpose:** This sample was created to provide a comprehensive understanding of how the Unity editor works and the range of native functions available to programmers. It was also created to help developers use Data Objects to separate an object's logic/data from its visuals, enabling modular object development. 
 
-## Developer Tooling
-* **CardDataEditor.cs:** A Unity Editor script that provides a designer-centric interface. It includes data validation, randomized stat generators, and conditional inspector fields to streamline the card creation workflow.
-* **SeparatorAttribute.cs:** A property attribute used to organize data structures in the Inspector, improving readability and "Developer Experience" (DX).
+**Sample Scope:**
 
-## Key Technical Highlights
+* Learning how to use Scriptable Object to separate data (stats, card behaviors) from visuals (textures and particle effects).   
+* Practicing defensive programming and custom inspector layouts to allow for non-programmer, designer-friendly data input and card creation.  
+* Experimenting with the Unity resource folder, and OnValidate / OnChange Unity Methods to allow for Card visual re-rendering before entering playmode. 
 
-### Live-Syncing Editor Workflow
-One of the project's primary features is the synchronization between the Unity Editor and the runtime environment. Utilizing Unity's internal validation callbacks, any change made to a CardData asset instantly triggers a visual update across all active card instances in the Scene view, allowing for real-time visual debugging.
+**System Input:** 
 
-### Automated Resource Management
-To prevent missing reference errors and accelerate the design process, the system utilizes automated resource loading. Upon initialization, it checks for missing assets and populates fields with calibrated default textures and effects from the Resources folder.
+* Creating CardData objects and filling out their respective data input fields.   
+* Textures, particle effects, and sound effects are needed for assigning to CardData objects.
 
-### 3D Spatial Math & Rotation
-To avoid the common pitfall of Gimbal Lock, the card-flipping mechanic was implemented using Quaternions rather than standard Euler angles. This ensures smooth, frame-rate independent rotation and reliable orientation regardless of the card's position in 3D space.
+**System Output:** 
 
-## Learning Outcomes: Tool Development
-The development of CardMaker emphasized the importance of Extensibility. By building a live-syncing system and custom editor tools, I learned how to create frameworks that empower a development team to iterate faster and with fewer errors, shifting the focus from "hard-coding features" to "building production-ready tools."
+* 3D rendered card representation in the game view, created from the Card Prefab object and its assignment of a CardData object to it.
+
+**Third Party Asset Sources:** 
+
+* Back of Card Texture: Colorful Poker Card Back by Jeffshee from OpenGameArt.org  
+* Front of Card Texture: Day Cards by Martins from OpenGameArt.org  
+* Front of Card Texture: Night Cards by Martins from OpenGameArt.org
+
+Sample\_01\_CardMaker   
+User Guide
+
+**Guide Content:** How to create a CardData object and assign it to a Card Prefab in the scene view.
+
+**Step Guide:**
+
+1. **Making the CardData Object:**  
+   1. Right-click in the project asset folder and navigate to the CardData creation menu option.  
+      1. (Create \-\> CardData \-\> DataObject)  
+   2. Create the CardData object, assign a name, and migrate it to your desired asset subfolder.  
+        
+2. **Filling Out the CardData Object:**  
+   1. View the CardData object in the Unity Inspector.  
+   2. Fill out the CardData's non-changing fields:  
+      1. Name, Front Texture, Back Texture, SFX/VFX  
+   3. Select a Card Type to populate its required data fields:  
+      1. Monster: Attack, Defense, and Level.  
+      2. Modifier: isBuff/isDebuff, magnitude of the modifier.  
+           
+3. **Data Validation:**  
+   1. Follow any prompts from HelpBoxes and review instructions shown in warning boxes for miss-entered data.  
+        
+4. **Putting the card in the Scene:**   
+   1. Either duplicate an existing Card prefab in the scene or grab the prefab directly from the asset folder.   
+   2. Assign the desired CardData Object in the Card Object’s \_data slot, and it should render in the editor in real time.
